@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>ブカツノート｜部活動のふりかえりシート</title>
+<meta name="description" content="部活動のふりかえりシートをスマホで。部員は毎日の練習・試合をふりかえり、リンクで顧問に送ります。顧問は体調や気持ちの変化に早く気づけます。データは端末の中だけ。">
+<meta name="theme-color" content="#f26b1d">
+<meta property="og:title" content="ブカツノート｜部活動のふりかえりシート">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zoemon-lab.github.io/bukatsu-note/">
+<meta property="og:image" content="https://zoemon-lab.github.io/bukatsu-note/icon-512.png">
+<meta property="og:description" content="部員は毎日の練習をふりかえり、リンクで顧問に送る。顧問は体調や気持ちの変化に早く気づける。データは端末の中だけ。">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ブカツノート">
+<style>
+:root{
+  --bg:#fbf5ef; --card:#fff; --text:#2a2118; --muted:#7c6d60; --line:#efe2d5;
+  --a:#f26b1d; --a2:#c4500d; --a3:#fde9da; --g:#22a06b; --y:#f2b705; --r:#e5484d; --b:#2f7de1;
+  --shadow:0 6px 24px rgba(90,50,20,.08); --rad:22px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#17120e;--card:#221b15;--text:#f3e9df;--muted:#b0a092;--line:#3a2f25;--a3:#3d2617;--shadow:0 6px 24px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{opacity:.35;cursor:default}
+input,select,textarea{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--a)}
+textarea{resize:vertical;min-height:70px}
+label.f{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+.wrap{max-width:780px;margin:0 auto;padding:12px 14px calc(96px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:.02em}
+.logo img{width:38px;height:38px;border-radius:11px}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.helpbtn{width:34px;height:34px;border-radius:50%;background:var(--a3);color:var(--a2);font-weight:900;font-size:17px;flex:none}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
+.card h2 .sub{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);transition:transform .12s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px rgba(242,107,29,.3)}
+.btn.big{font-size:18px;padding:15px 28px}
+.btn.wide{width:100%}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.warn{background:var(--r);color:#fff}
+.btn.sm{padding:7px 13px;font-size:14px}
+@media (prefers-color-scheme:dark){.btn{color:#ffb98a}.btn.main,.btn.warn{color:#fff}}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:999px;background:var(--a3);font-size:14.5px;font-weight:700;color:var(--text);border:2px solid transparent;white-space:nowrap}
+.chip.on{background:var(--a);color:#fff}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;background:var(--a3);color:var(--a2)}
+.tag.r{background:#fde2e3;color:#b3262b}.tag.g{background:#dcf3e8;color:#17744d}.tag.b{background:#dfeafb;color:#1d5bb0}.tag.y{background:#fdf1cc;color:#8a6700}
+@media (prefers-color-scheme:dark){.tag.r{background:#4a1c1e;color:#ff9da0}.tag.g{background:#173a2b;color:#7fe0b2}.tag.b{background:#1b2c47;color:#9cc2ff}.tag.y{background:#3e3313;color:#ffd866}}
+.note{padding:11px 14px;border-radius:14px;background:var(--a3);font-size:14px}
+.note.y{background:#fdf1cc;color:#5c4500}
+@media (prefers-color-scheme:dark){.note.y{background:#3e3313;color:#ffe08a}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--a3);border-radius:16px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.2;color:var(--a2)}
+@media (prefers-color-scheme:dark){.stat b{color:#ffb98a}}
+.stat span{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.goal:first-of-type{border-top:0}
+.goal .gl{flex:none;font-size:12px;font-weight:800;color:var(--muted);width:72px;padding-top:2px}
+.goal .gv{flex:1;font-weight:800;white-space:pre-wrap}
+.entry{display:block;width:100%;text-align:left;padding:12px 4px;border-top:1px solid var(--line)}
+.entry:first-child{border-top:0}
+.entry .eh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.entry .ed{font-weight:800}
+.entry .et{font-size:14px;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.faces{display:flex;gap:6px}
+.face{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 2px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:26px;line-height:1.1}
+.face small{font-size:10.5px;font-weight:800;color:var(--muted);margin-top:3px}
+.face.on{border-color:var(--a);background:var(--a3)}
+.scale{display:flex;gap:5px}
+.scale button{flex:1;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:900;font-size:17px;color:var(--muted)}
+.scale button.on{background:var(--a);border-color:var(--a);color:#fff}
+.axrow{margin:10px 0}
+.axrow .an{display:flex;justify-content:space-between;font-weight:800;font-size:14.5px;margin-bottom:5px}
+.axrow .an span{font-size:12px;color:var(--muted)}
+.urlbox{word-break:break-all;font-size:12px;background:var(--a3);padding:10px 12px;border-radius:12px;margin:10px 0;max-height:96px;overflow:auto;user-select:all}
+.qrbig{display:flex;justify-content:center;margin:12px 0}
+.qrbig svg{width:min(260px,70vw);height:auto;border-radius:10px}
+.big-qr{position:fixed;inset:0;background:#fff;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#222;padding:20px;text-align:center}
+.big-qr b{font-size:clamp(20px,4vw,40px)}
+.big-qr svg{width:min(78vh,88vw);height:auto}
+.big-qr span{color:#888;font-size:14px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:40}
+nav.tabs[hidden]{display:none}
+nav.tabs .in{display:flex;max-width:600px;width:100%}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:14px;font-size:11.5px;font-weight:800;color:var(--muted);position:relative}
+nav.tabs button i{font-style:normal;font-size:22px;line-height:1.1}
+nav.tabs button.on{color:var(--a2);background:var(--a3)}
+@media (prefers-color-scheme:dark){nav.tabs button.on{color:#ffb98a}}
+nav.tabs .badge{position:absolute;top:2px;right:calc(50% - 22px);background:var(--r);color:#fff;border-radius:999px;font-size:10px;padding:0 5px;line-height:16px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2a2118;color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:14.5px;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center;animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:translate(-50%,10px)}}
+.bg{position:fixed;inset:0;background:rgba(30,20,10,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--bg);width:100%;max-width:680px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));position:relative}
+@media (min-width:700px){.bg{align-items:center}.sheet{border-radius:24px}}
+.sheet h3{margin:0 40px 8px 0;font-size:19px}
+.sheet .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:var(--a3);font-size:18px;font-weight:900;color:var(--a2)}
+.sheet .sect{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0}
+.sheet .sect h4{margin:0 0 6px;font-size:15px}
+.sticky-foot{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));background:var(--bg);padding:12px 0 4px;display:flex;gap:8px}
+.t-r .only-work{display:none}
+.only-game{display:none}
+.t-g .only-game{display:block}
+.only-rest{display:none}
+.t-r .only-rest{display:block}
+.grid{overflow-x:auto;margin:0 -6px}
+.grid table{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.grid th,.grid td{padding:5px 3px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
+.grid th{font-size:11px;color:var(--muted);font-weight:800}
+.grid th.wk0{color:var(--r)}.grid th.wk6{color:var(--b)}
+.grid td.nm{text-align:left;font-weight:800;position:sticky;left:0;background:var(--card);padding-left:6px;padding-right:8px;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.grid tr.m{cursor:pointer}
+.grid tr.m:hover td{background:var(--a3)}
+.dot{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff}
+.dot.c1,.dot.c2{background:var(--r)}.dot.c3{background:var(--y)}.dot.c4,.dot.c5{background:var(--g)}.dot.c0{background:#b9a99a}
+.dot.rest{background:transparent;color:var(--muted);border:1.5px dashed var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px;align-items:center}
+.legend .dot{width:14px;height:14px;vertical-align:middle;margin-right:3px}
+.alert{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid var(--line);width:100%;text-align:left}
+.alert:first-of-type{border-top:0}
+.cm{border-left:4px solid var(--a);padding:6px 12px;margin:8px 0;background:var(--a3);border-radius:0 12px 12px 0}
+.cm .st{font-size:22px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font);fill:var(--muted);font-size:11px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;font-weight:700;margin-top:6px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+.streak{font-size:34px;font-weight:900;color:var(--a)}
+.hero{text-align:center;padding:26px 18px}
+.hero h1{font-size:26px;margin:6px 0}
+.hero p{margin:6px 0 18px}
+.pick{display:grid;gap:12px}
+.pick button{display:flex;align-items:center;gap:14px;text-align:left;padding:18px;border-radius:20px;background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow)}
+.pick button i{font-style:normal;font-size:36px}
+.pick button b{display:block;font-size:17px}
+.pick button span{font-size:13px;color:var(--muted)}
+.edrow{display:flex;gap:6px;margin:6px 0;align-items:center}
+.edrow input{padding:8px 10px}
+.edrow button{flex:none;width:34px;height:34px;border-radius:50%;background:var(--a3);color:var(--a2);font-weight:900}
+details summary{cursor:pointer;font-weight:800}
+#print{display:none}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;color:#000}
+  #app,nav.tabs,.bg,.toast,.big-qr{display:none!important}
+  #print{display:block}
+}
+/* 印刷：ふりかえりシート */
+.ps{font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:#000;font-size:10.5pt}
+.ps h1{font-size:17pt;margin:0;display:flex;align-items:baseline;gap:10px}
+.ps h1 small{font-size:10pt;font-weight:600}
+.ps .ph{display:flex;gap:10px;margin:6px 0 8px;font-size:10.5pt}
+.ps .ph div{border-bottom:1px solid #000;padding:2px 4px;flex:1}
+.ps .day{border:1.2px solid #000;border-radius:6px;margin:0 0 2.6mm;padding:1.6mm 2.4mm;break-inside:avoid;height:32mm;display:flex;flex-direction:column}
+.ps .r1{display:flex;gap:4px 9px;font-size:8.6pt;align-items:center;flex-wrap:wrap}
+.ps .r2{font-size:8.4pt;margin-top:.8mm;display:flex;flex-wrap:wrap;gap:2px 10px}
+.ps .r1 span,.ps .r2 span{white-space:nowrap}
+.ps .r3{display:flex;gap:2mm;flex:1;margin-top:1.2mm}
+.ps .r3 div{flex:1;border:1px solid #888;border-radius:4px;padding:.6mm 1.4mm;font-size:8pt;color:#333}
+.ps .circ{letter-spacing:1px}
+.pr{font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:#000;font-size:10pt}
+.pr h1{font-size:16pt;margin:0 0 4px}
+.pr table{border-collapse:collapse;width:100%;margin-top:6px}
+.pr th,.pr td{border:1px solid #777;padding:3px 5px;vertical-align:top;font-size:9pt}
+.pr th{background:#eee}
+.pr tr{break-inside:avoid}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs" hidden><div class="in" id="tabsIn"></div></nav>
+<div id="print"></div>
+<script>
+'use strict';
+/* ================= 基本 ================= */
+const KEY='bukatsunote.v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ds(new Date());
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const WD='日月火水木金土';
+const fd=s=>{const d=pd(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const ym=s=>String(s).slice(0,7);
+const avg=a=>{a=a.filter(v=>typeof v==='number'&&!isNaN(v));return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+const r1=v=>v==null?'—':(Math.round(v*10)/10).toFixed(1);
+const nk=s=>String(s||'').replace(/[\s　]/g,'');
+
+const PRESETS={
+  sport:{n:'運動部',ax:[['a1','技術'],['a2','体力'],['a3','メンタル'],['a4','チームワーク']],gl:'試合'},
+  music:{n:'吹奏楽・合唱',ax:[['a1','技術・音'],['a2','表現'],['a3','集中'],['a4','合わせ']],gl:'本番'},
+  culture:{n:'文化部',ax:[['a1','技術'],['a2','集中'],['a3','工夫'],['a4','協力']],gl:'大会・発表'},
+};
+const DEF_QS=[['q1','今日よかったこと・できたこと'],['q2','うまくいかなかったこと・課題'],['q3','次の練習でやること']];
+const FACES=['😣','😕','😐','🙂','😆'];
+const FACE_L=['わるい','いまいち','ふつう','よい','さいこう'];
+const SC_L=['まだまだ','もう少し','まあまあ','よくできた','ばっちり'];
+const SLEEP=[[5,'5時間以下'],[6,'6時間'],[7,'7時間'],[8,'8時間'],[9,'9時間以上']];
+const MINS=[30,60,90,120,150,180];
+const COLORS=['#f26b1d','#2f7de1','#22a06b','#9b5de5','#e0457b','#c99a00'];
+const STAMPS=['👍','🔥','💮','✨','💯','👏','💪','🌱'];
+const CHEERS=['ナイスふりかえり！','書いた分だけ強くなる！','今日の自分、よくがんばった！','つづけるのがいちばんの力！','明日の自分への手紙、完成！','小さな一歩が大きな差に！'];
+function newClub(p='sport',name=''){const P=PRESETS[p]||PRESETS.sport;return{k:rid(),name,p,ax:P.ax.map(a=>a.slice()),qs:DEF_QS.map(q=>q.slice()),gl:P.gl}}
+const typeName=(t,club)=>({p:'練習',g:(club&&club.gl)||'試合',j:'自主練',r:'休み'})[t]||'練習';
+const typeTag=(t,club)=>`<span class="tag ${({p:'',g:'r',j:'b',r:'y'})[t]||''}">${esc(typeName(t,club))}</span>`;
+
+/* ================= 保存 ================= */
+let S;
+function blank(){return{role:null,stu:{club:null,me:null,logs:[],goals:{big:'',month:'',mk:'',prev:''},cm:[]},coach:{club:null,members:[]},tab:{stu:'home',coach:'mem'}}}
+function load(){try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(_){S=blank()}
+  S.stu=Object.assign(blank().stu,S.stu||{});S.coach=Object.assign(blank().coach,S.coach||{});S.tab=Object.assign(blank().tab,S.tab||{})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('保存できませんでした（容量がいっぱいかもしれません）')}}
+
+/* ================= 画面の部品 ================= */
+let toastT;
+function toast(msg){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2600)}
+function sheet(html,opt={}){
+  const bg=document.createElement('div');bg.className='bg';
+  bg.innerHTML=`<div class="sheet ${opt.cls||''}"><button class="x" aria-label="閉じる">✕</button>${html}</div>`;
+  const close=()=>{if(opt.onClose&&opt.onClose()===false)return;bg.remove()};
+  bg.close=()=>bg.remove();
+  bg.querySelector('.x').onclick=close;
+  if(!opt.lock)bg.addEventListener('click',e=>{if(e.target===bg)close()});
+  document.body.appendChild(bg);return bg;
+}
+async function copyText(t,msg){
+  try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+  toast(msg||'コピーしました');
+}
+function bigQR(title,qr){const d=document.createElement('div');d.className='big-qr';d.innerHTML=`<b>${esc(title)}</b>${qr}<span>タップで閉じる</span>`;d.onclick=()=>d.remove();document.body.appendChild(d)}
+const isLocal=()=>location.protocol==='file:'||/localhost|127\.0\.0\.1/.test(location.host);
+
+/* ================= グラフ（自前のSVG） ================= */
+const CW=()=>Math.round(Math.min(600,Math.max(320,(innerWidth||600)-70)));
+function lineChart({labels,series,min=1,max=5,h=170,step=1}){
+  const W=CW(),L=24,R=10,T=10,B=24,n=labels.length;if(!n)return '';
+  const x=i=>L+(n===1?(W-L-R)/2:i*(W-L-R)/(n-1)),y=v=>T+(max-v)*(h-T-B)/(max-min);
+  let g='';
+  for(let v=min;v<=max;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const every=Math.ceil(n/8);
+  labels.forEach((l,i)=>{if((i%every===0&&n-1-i>=every/2)||i===n-1)g+=`<text x="${x(i)}" y="${h-6}" text-anchor="${n>1&&i===n-1?'end':i===0&&n>1?'start':'middle'}">${esc(l)}</text>`});
+  series.forEach(s=>{
+    let d='',pen=false;
+    s.vals.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=true});
+    g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.vals.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.6" fill="${s.color}"/>`});
+  });
+  return `<svg class="chart" viewBox="0 0 ${W} ${h}" style="color:var(--text)">${g}</svg>`+legend(series);
+}
+function barChart({labels,vals,color='#f26b1d',h=160,unit=''}){
+  const W=CW(),L=6,R=6,T=18,B=24,n=labels.length,mx=Math.max(1,...vals);if(!n)return '';
+  const bw=(W-L-R)/n;let g='';
+  vals.forEach((v,i)=>{const bh=(h-T-B)*v/mx,xx=L+i*bw+bw*.18;
+    g+=`<rect x="${xx}" y="${h-B-bh}" width="${bw*.64}" height="${Math.max(bh,v?2:0)}" rx="6" fill="${color}"/>`;
+    if(v)g+=`<text x="${xx+bw*.32}" y="${h-B-bh-5}" text-anchor="middle" style="font-weight:800">${v}${unit}</text>`;
+    g+=`<text x="${xx+bw*.32}" y="${h-6}" text-anchor="middle">${esc(labels[i])}</text>`});
+  return `<svg class="chart" viewBox="0 0 ${W} ${h}">${g}</svg>`;
+}
+function radar({labels,series,max=5}){
+  const n=labels.length;if(n<3)return '';
+  const W=320,cx=160,cy=150,R=100;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*R*v/max,cy+Math.sin(a)*R*v/max]};
+  let g='';
+  for(let k=1;k<=max;k++)g+=`<polygon points="${labels.map((_,i)=>pt(i,k).join(',')).join(' ')}" fill="none" stroke="currentColor" opacity="${k===max?.25:.1}"/>`;
+  labels.forEach((l,i)=>{const [x,y]=pt(i,max+.9);g+=`<line x1="${cx}" y1="${cy}" x2="${pt(i,max)[0]}" y2="${pt(i,max)[1]}" stroke="currentColor" opacity=".1"/><text x="${x}" y="${y+4}" text-anchor="middle" style="font-weight:800;font-size:12px">${esc(l)}</text>`});
+  series.forEach(s=>{if(s.vals.every(v=>v==null))return;g+=`<polygon points="${s.vals.map((v,i)=>pt(i,v||0).join(',')).join(' ')}" fill="${s.color}" fill-opacity=".18" stroke="${s.color}" stroke-width="2.5"/>`});
+  return `<svg class="chart" viewBox="0 0 ${W} 300" style="max-width:360px;margin:0 auto;color:var(--text)">${g}</svg>`+legend(series);
+}
+function legend(series){return series.length>1||series[0]?.name?`<div class="lg">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`:''}
+
+/* ================= 記録の計算 ================= */
+const axAvg=(e,club)=>avg((club?club.ax.map(a=>e.x&&e.x[a[0]]):Object.values(e.x||{})));
+function streak(logs){
+  const set=new Set(logs.map(e=>e.d));let d=today();
+  if(!set.has(d))d=addDays(d,-1);
+  let n=0;while(set.has(d)){n++;d=addDays(d,-1)}return n;
+}
+function monthStats(logs,m){const L=logs.filter(e=>ym(e.d)===m&&e.t!=='r');return{n:L.length,min:L.reduce((a,e)=>a+(+e.n||0),0)}}
+function weekKey(s){const d=pd(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)} // 月曜はじまり
+function lastWeeks(n){const w=[];let k=weekKey(today());for(let i=0;i<n;i++){w.unshift(k);k=addDays(k,-7)}return w}
+const hm=min=>min>=60?`${Math.floor(min/60)}時間${min%60?min%60+'分':''}`:`${min}分`;
+
+/* ================= 圧縮リンク ================= */
+const b64u={
+  enc(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  dec(str){str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';const b=atob(str),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+};
+async function packCode(obj){
+  const raw=new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream){try{const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));const z=new Uint8Array(await new Response(cs).arrayBuffer());return 'z'+b64u.enc(z)}catch(_){}}
+  return 'u'+b64u.enc(raw);
+}
+async function unpackCode(code){
+  code=String(code||'').replace(/\s+/g,'');const kind=code[0],bytes=b64u.dec(code.slice(1));let raw;
+  if(kind==='z'){const dz=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));raw=new Uint8Array(await new Response(dz).arrayBuffer())}
+  else if(kind==='u')raw=bytes;else throw new Error('bad');
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+const BASE=()=>location.origin+location.pathname;
+
+/* =========================================================
+   はじめの画面
+   ========================================================= */
+function renderWelcome(){
+  $('#tabs').hidden=true;
+  $('#app').innerHTML=`<div class="wrap">
+  <div class="card hero"><img src="icon-192.png" alt="" width="84" height="84" style="border-radius:22px">
+    <h1>ブカツノート</h1><p class="muted">部活動のふりかえりシートを、スマホで。<br>毎日の練習をふりかえって、顧問の先生にリンクで送れます。</p>
+    <div class="pick">
+      <button data-act="startStu"><i>🏃</i><div><b>部員として使う</b><span>練習・試合のふりかえりを書く</span></div></button>
+      <button data-act="startCoach"><i>📋</i><div><b>顧問として使う</b><span>部員のふりかえりを集めて見る・コメントを返す</span></div></button>
+    </div>
+    <p class="small muted" style="margin-top:16px">顧問の先生からリンクをもらった人は、そのリンクを開いてください。<br>データはこの端末の中だけに保存されます。</p>
+  </div></div>`;
+}
+
+/* =========================================================
+   部員（生徒）
+   ========================================================= */
+const ST=()=>S.stu;
+const myLogs=()=>ST().logs.slice().sort((a,b)=>b.d.localeCompare(a.d));
+function stuSetupSheet(mode){
+  const fromLink=mode!=='self';
+  const st=ST(),club=st.club;
+  const bg=sheet(`<h3>${mode==='link'?'🎉 ようこそ！':mode==='edit'?'👤 名前・学年':'🏃 部員としてはじめる'}</h3>
+    ${club&&club.name?`<div class="note">部活：<b>${esc(club.name)}</b></div>`:''}
+    ${fromLink?'':`<label class="f">部活の名前</label><input id="suClub" placeholder="例：男子バスケットボール部" value="${esc(club?.name||'')}">
+    <label class="f">部活のタイプ</label><div class="chips" id="suType">${Object.entries(PRESETS).map(([k,p],i)=>`<button class="chip ${(club?club.p===k:i===0)?'on':''}" data-p="${k}">${p.n}</button>`).join('')}</div>`}
+    <label class="f">名前</label><input id="suName" placeholder="例：山田 太郎" value="${esc(st.me?.nm||'')}" autocomplete="name">
+    <label class="f">学年</label><div class="chips" id="suGr">${['1年','2年','3年','その他'].map(g=>`<button class="chip ${st.me?.gr===g?'on':''}" data-g="${g}">${g}</button>`).join('')}</div>
+    <div class="small muted" style="margin-top:10px">名前は、顧問の先生に送るときに使います。この端末の外には送られません。</div>
+    <div class="row" style="margin-top:16px"><button class="btn main big wide" id="suGo">${mode==='edit'?'保存する':'はじめる'}</button></div>`,{lock:!st.me});
+  let p=club?.p||'sport',g=st.me?.gr||'';
+  bg.querySelectorAll('#suType .chip').forEach(b=>b.onclick=()=>{p=b.dataset.p;bg.querySelectorAll('#suType .chip').forEach(x=>x.classList.toggle('on',x===b))});
+  bg.querySelectorAll('#suGr .chip').forEach(b=>b.onclick=()=>{g=b.dataset.g;bg.querySelectorAll('#suGr .chip').forEach(x=>x.classList.toggle('on',x===b))});
+  bg.querySelector('#suGo').onclick=()=>{
+    const nm=bg.querySelector('#suName').value.trim();if(!nm){toast('名前を入れてください');return}
+    if(!fromLink){const cn=bg.querySelector('#suClub').value.trim();
+      if(!st.club||st.club.p!==p)st.club=newClub(p,cn);else st.club.name=cn}
+    st.me=Object.assign(st.me||{sid:rid()},{nm,gr:g});S.role='stu';save();bg.close();render();
+    toast(mode==='edit'?'保存しました':'準備ができました！今日のふりかえりを書いてみよう');
+  };
+}
+function renderStu(){
+  const st=ST();if(!st.me||!st.club){S.role=null;renderWelcome();stuSetupSheet(st.club&&st.club.from?'link':'self');return}
+  const tab=S.tab.stu;const unsent=st.logs.filter(e=>!e.sent).length;
+  const tabs=[['home','🏠','きろく'],['graph','📈','グラフ'],['send','📮','送る',unsent],['set','⚙️','せってい']];
+  $('#tabs').hidden=false;
+  $('#tabsIn').innerHTML=tabs.map(([k,i,l,b])=>`<button class="${tab===k?'on':''}" data-tab="${k}"><i>${i}</i>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
+  const body=({home:stuHome,graph:stuGraph,send:stuSend,set:stuSet})[tab]||stuHome;
+  $('#app').innerHTML=`<div class="wrap">${header(`${esc(st.club.name||'わたしの部活')}・${esc(st.me.nm)}`)}${body()}</div>`;
+}
+function header(sub){return `<header class="top"><div class="logo"><img src="icon-192.png" alt=""><div>ブカツノート<small>${sub}</small></div></div><div class="hdr-r"><button class="helpbtn" data-act="help" aria-label="使い方">?</button></div></header>`}
+function stuHome(){
+  const st=ST(),L=myLogs(),td=L.find(e=>e.d===today()),m=ym(today()),ms=monthStats(st.logs,m),sk=streak(st.logs);
+  const g=st.goals;const monthOld=g.month&&g.mk&&g.mk!==m;
+  const cms=st.cm.slice().sort((a,b)=>b.at-a.at);
+  return `
+  <section class="card">
+    <div class="stats">
+      <div class="stat"><b>${sk}<small style="font-size:13px">日</small></b><span>🔥 連続記録</span></div>
+      <div class="stat"><b>${ms.n}<small style="font-size:13px">回</small></b><span>今月の練習</span></div>
+      <div class="stat"><b>${Math.round(ms.min/6)/10}<small style="font-size:13px">時間</small></b><span>今月の練習時間</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>📝 今日のふりかえり <span class="sub">${fd(today())}</span></h2>
+    ${td?entryCard(td,true):`<button class="btn main big wide" data-act="newEntry">✏️ 今日のふりかえりを書く</button>`}
+    <div class="row" style="margin-top:10px;justify-content:center"><button class="btn sm ghost" data-act="newEntryOther">ほかの日を書く</button></div>
+  </section>
+  <section class="card">
+    <h2>🎯 目標 <span class="sub"><button class="btn sm" data-act="editGoals">${g.big||g.month?'なおす':'決める'}</button></span></h2>
+    <div class="goal"><div class="gl">大会・発表の目標</div><div class="gv">${esc(g.big)||'<span class="muted">まだ決めていません</span>'}</div></div>
+    <div class="goal"><div class="gl">${monthOld?'先月の目標':'今月の目標'}</div><div class="gv">${esc(g.month)||'<span class="muted">まだ決めていません</span>'}</div></div>
+    ${monthOld?`<div class="note y" style="margin-top:8px">新しい月です。先月の目標はどうだった？ 今月の目標を決めよう！</div>`:''}
+  </section>
+  ${cms.length?`<section class="card"><h2>💬 顧問の先生から</h2>${cms.slice(0,3).map(cmHTML).join('')}${cms.length>3?`<details><summary class="small">前のコメント（${cms.length-3}件）</summary>${cms.slice(3).map(cmHTML).join('')}</details>`:''}</section>`:''}
+  ${st.logs.filter(e=>!e.sent).length?`<button class="note" style="display:block;width:100%;text-align:left;margin-bottom:14px" data-tab="send">📮 まだ顧問に送っていない記録が <b>${st.logs.filter(e=>!e.sent).length}件</b> あります → 送る</button>`:''}
+  <section class="card"><h2>📚 これまでの記録 <span class="sub">${L.length}件</span></h2>
+    ${L.length?L.slice(0,40).map(e=>`<button class="entry" data-act="openEntry" data-id="${e.id}">${entryLine(e)}</button>`).join(''):'<div class="muted small">まだありません。今日から書いてみよう！</div>'}
+    ${L.length>40?`<div class="small muted" style="margin-top:8px">ほかに${L.length-40}件（グラフ・送るで使われます）</div>`:''}
+  </section>`;
+}
+function cmHTML(c){return `<div class="cm"><div class="small muted">${fd(ds(new Date(c.at)))}${c.d?`（${fd(c.d)}の記録へ）`:''}</div>${c.st?`<span class="st">${c.st}</span> `:''}<span style="white-space:pre-wrap">${esc(c.t)}</span></div>`}
+function entryLine(e,club=ST().club){
+  const first=(club.qs.map(q=>e.a&&e.a[q[0]]).find(Boolean))||e.nt||'';
+  const sc=axAvg(e,club);
+  return `<div class="eh"><span class="ed">${fd(e.d)}</span>${typeTag(e.t,club)}${e.c?`<span title="体調">${FACES[e.c-1]}</span>`:''}${e.t!=='r'&&sc!=null?`<span class="tag b">自己評価 ${r1(sc)}</span>`:''}${e.n&&e.t!=='r'?`<span class="small muted">${hm(+e.n)}</span>`:''}${!e.sent?'<span class="tag y" style="margin-left:auto">未送信</span>':''}</div>${first?`<div class="et">${esc(first)}</div>`:''}`;
+}
+function entryCard(e,edit){
+  const club=ST().club;
+  return `<div class="sect" style="margin:0">
+    <div class="eh row">${typeTag(e.t,club)}<span>体調 ${e.c?FACES[e.c-1]:'—'}</span><span>気持ち ${e.m?FACES[e.m-1]:'—'}</span>${e.t!=='r'&&e.n?`<span class="small muted">${hm(+e.n)}</span>`:''}</div>
+    ${entryDetail(e,club)}
+    ${edit?`<div class="row" style="margin-top:10px"><button class="btn sm" data-act="openEntry" data-id="${e.id}">なおす</button></div>`:''}
+  </div>`;
+}
+function entryDetail(e,club){
+  let h='';
+  if(e.t==='g'&&e.g&&(e.g.o||e.g.r||e.g.sc))h+=`<div style="margin-top:6px"><b>${esc(e.g.o||'')}</b> ${e.g.r?`<span class="tag ${e.g.r==='勝ち'?'g':e.g.r==='負け'?'r':''}">${esc(e.g.r)}</span>`:''} ${esc(e.g.sc||'')}</div>`;
+  if(e.t!=='r')h+=`<div class="row small" style="margin-top:6px;gap:4px 12px">${club.ax.map(a=>`<span>${esc(a[1])} <b>${e.x&&e.x[a[0]]||'—'}</b></span>`).join('')}</div>`;
+  if(e.t!=='r')club.qs.forEach(q=>{const v=e.a&&e.a[q[0]];if(v)h+=`<div style="margin-top:6px"><div class="small muted" style="font-weight:800">${esc(q[1])}</div><div style="white-space:pre-wrap">${esc(v)}</div></div>`});
+  if(e.nt)h+=`<div style="margin-top:6px"><div class="small muted" style="font-weight:800">ひとこと</div><div style="white-space:pre-wrap">${esc(e.nt)}</div></div>`;
+  return h;
+}
+
+/* ---------- ふりかえりを書く ---------- */
+let F=null;
+function openEntry(id,d){
+  const st=ST(),club=st.club;
+  const ex=id?st.logs.find(e=>e.id===id):null;
+  F=ex?JSON.parse(JSON.stringify(ex)):{id:rid(),d:d||today(),t:'p',c:0,m:0,s:0,n:0,x:{},a:{},g:{o:'',r:'',sc:''},nt:''};
+  F.x=F.x||{};F.a=F.a||{};F.g=F.g||{o:'',r:'',sc:''};
+  const isNew=!ex;let dirty=false;
+  const faces=(k)=>`<div class="faces" data-k="${k}">${FACES.map((f,i)=>`<button class="face ${F[k]===i+1?'on':''}" data-v="${i+1}">${f}<small>${FACE_L[i]}</small></button>`).join('')}</div>`;
+  const bg=sheet(`<div class="t-${F.t}" id="fRoot">
+    <h3>${isNew?'✏️ ふりかえりを書く':'✏️ ふりかえりをなおす'}</h3>
+    <div class="row"><input type="date" id="fD" value="${F.d}" max="${addDays(today(),1)}" style="max-width:190px"></div>
+    <div class="chips" id="fT" style="margin-top:10px">${['p','g','j','r'].map(t=>`<button class="chip ${F.t===t?'on':''}" data-t="${t}">${typeName(t,club)}</button>`).join('')}</div>
+    <div class="sect"><h4>💡 コンディション</h4>
+      <label class="f" style="margin-top:4px">体調</label>${faces('c')}
+      <label class="f">気持ち・やる気</label>${faces('m')}
+      <label class="f">きのうの睡眠</label><div class="chips" id="fS">${SLEEP.map(([v,l])=>`<button class="chip ${F.s===v?'on':''}" data-v="${v}">${l}</button>`).join('')}</div>
+    </div>
+    <div class="sect only-game"><h4>🏆 ${esc(club.gl)}の記録</h4>
+      <label class="f" style="margin-top:4px">相手・大会名</label><input id="fGo" value="${esc(F.g.o)}" placeholder="例：〇〇中学校／市内大会">
+      <label class="f">結果</label><div class="chips" id="fGr">${['勝ち','負け','引き分け','なし'].map(r=>`<button class="chip ${F.g.r===r?'on':''}" data-v="${r}">${r}</button>`).join('')}</div>
+      <label class="f">スコア・順位など</label><input id="fGs" value="${esc(F.g.sc)}" placeholder="例：52-48、3位、金賞">
+    </div>
+    <div class="sect only-work"><h4>⏱ 練習時間</h4>
+      <div class="chips" id="fN">${MINS.map(v=>`<button class="chip ${+F.n===v?'on':''}" data-v="${v}">${hm(v)}</button>`).join('')}</div>
+      <div class="row" style="margin-top:8px"><input type="number" id="fNn" min="0" max="720" step="5" value="${F.n||''}" placeholder="分で入れる" style="max-width:130px"><span class="small muted">分</span></div>
+    </div>
+    <div class="sect only-work"><h4>⭐ 自己評価（5がばっちり）</h4>
+      ${club.ax.map(a=>`<div class="axrow"><div class="an">${esc(a[1])}<span id="axl-${a[0]}">${F.x[a[0]]?SC_L[F.x[a[0]]-1]:''}</span></div><div class="scale" data-ax="${a[0]}">${[1,2,3,4,5].map(v=>`<button class="${F.x[a[0]]===v?'on':''}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')}
+    </div>
+    <div class="sect only-work"><h4>🗒 ふりかえり</h4>
+      ${club.qs.map(q=>`<label class="f" style="margin-top:8px">${esc(q[1])}</label><textarea data-q="${q[0]}" rows="2">${esc(F.a[q[0]]||'')}</textarea>`).join('')}
+    </div>
+    <div class="sect only-rest"><h4>🗒 ひとこと（休んだ理由・体のこと など）</h4><textarea id="fNt" rows="2">${esc(F.nt||'')}</textarea></div>
+    <div class="sticky-foot">${isNew?'':'<button class="btn ghost" id="fDel">消す</button>'}<button class="btn main big grow" id="fSave">保存する</button></div>
+  </div>`,{lock:true,onClose:()=>!dirty||confirm('書いたところを保存せずに閉じますか？')});
+  const R=bg.querySelector('#fRoot');
+  const on=()=>{dirty=true};
+  bg.querySelector('#fD').onchange=e=>{F.d=e.target.value;on()};
+  bg.querySelectorAll('#fT .chip').forEach(b=>b.onclick=()=>{F.t=b.dataset.t;R.className='t-'+F.t;bg.querySelectorAll('#fT .chip').forEach(x=>x.classList.toggle('on',x===b));on()});
+  bg.querySelectorAll('.faces').forEach(fs=>fs.querySelectorAll('.face').forEach(b=>b.onclick=()=>{F[fs.dataset.k]=+b.dataset.v;fs.querySelectorAll('.face').forEach(x=>x.classList.toggle('on',x===b));on()}));
+  const single=(sel,fn)=>bg.querySelectorAll(sel+' .chip').forEach(b=>b.onclick=()=>{const was=b.classList.contains('on');bg.querySelectorAll(sel+' .chip').forEach(x=>x.classList.remove('on'));if(!was)b.classList.add('on');fn(was?null:b.dataset.v);on()});
+  single('#fS',v=>F.s=v?+v:0);
+  single('#fGr',v=>F.g.r=v||'');
+  single('#fN',v=>{F.n=v?+v:0;bg.querySelector('#fNn').value=F.n||''});
+  bg.querySelector('#fNn').oninput=e=>{F.n=Math.max(0,Math.min(720,+e.target.value||0));bg.querySelectorAll('#fN .chip').forEach(x=>x.classList.toggle('on',+x.dataset.v===F.n));on()};
+  bg.querySelectorAll('.scale').forEach(sc=>sc.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=sc.dataset.ax,v=+b.dataset.v;F.x[k]=F.x[k]===v?0:v;sc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v===F.x[k]));bg.querySelector('#axl-'+k).textContent=F.x[k]?SC_L[F.x[k]-1]:'';on()}));
+  bg.querySelectorAll('textarea[data-q]').forEach(t=>t.oninput=()=>{F.a[t.dataset.q]=t.value;on()});
+  bg.querySelector('#fNt').oninput=e=>{F.nt=e.target.value;on()};
+  bg.querySelector('#fGo').oninput=e=>{F.g.o=e.target.value;on()};
+  bg.querySelector('#fGs').oninput=e=>{F.g.sc=e.target.value;on()};
+  const del=bg.querySelector('#fDel');
+  if(del)del.onclick=()=>{if(!confirm(`${fd(F.d)}の記録を消しますか？`))return;st.logs=st.logs.filter(e=>e.id!==F.id);save();bg.close();render();toast('消しました')};
+  bg.querySelector('#fSave').onclick=()=>{
+    if(!F.d){toast('日付を入れてください');return}
+    const same=st.logs.find(e=>e.d===F.d&&e.id!==F.id);
+    if(same&&!confirm(`${fd(F.d)}の記録はもうあります。今書いたもので置きかえますか？`))return;
+    // 使わない項目を消して軽くする
+    const E={id:F.id,d:F.d,t:F.t,c:F.c||0,m:F.m||0,s:F.s||0,at:Date.now(),sent:false};
+    if(F.t!=='r'){E.n=F.n||0;E.x={};club.ax.forEach(a=>{if(F.x[a[0]])E.x[a[0]]=F.x[a[0]]});E.a={};club.qs.forEach(q=>{const v=(F.a[q[0]]||'').trim();if(v)E.a[q[0]]=v})}
+    else{const v=(F.nt||'').trim();if(v)E.nt=v}
+    if(F.t==='g'&&(F.g.o||F.g.r||F.g.sc))E.g={o:F.g.o.trim(),r:F.g.r,sc:F.g.sc.trim()};
+    st.logs=st.logs.filter(e=>e.id!==F.id&&e.d!==F.d);st.logs.push(E);save();bg.close();render();
+    const sk=streak(st.logs);
+    toast(isNew?`${CHEERS[Math.floor(Math.random()*CHEERS.length)]}${sk>=2?` 🔥${sk}日つづけて記録中`:''}`:'なおしました');
+  };
+}
+function editGoals(){
+  const st=ST(),g=st.goals,m=ym(today()),old=g.mk&&g.mk!==m;
+  const bg=sheet(`<h3>🎯 目標を決める</h3>
+    <label class="f">大会・発表の目標（シーズンの目標）</label><textarea id="gB" rows="2" placeholder="例：市内大会でベスト4／定期演奏会でソロを成功させる">${esc(g.big)}</textarea>
+    ${old&&g.month?`<div class="note" style="margin-top:12px"><b>先月の目標：</b>${esc(g.month)}</div>`:''}
+    <label class="f">今月の目標（${pd(today()).getMonth()+1}月）</label><textarea id="gM" rows="2" placeholder="例：フリースローを10本中7本入れる／毎日ストレッチ10分">${old?'':esc(g.month)}</textarea>
+    <div class="row" style="margin-top:14px"><button class="btn main big wide" id="gS">保存する</button></div>`);
+  bg.querySelector('#gS').onclick=()=>{const nb=bg.querySelector('#gB').value.trim(),nm=bg.querySelector('#gM').value.trim();
+    if(old&&g.month)g.prev=g.month;g.big=nb;g.month=nm;g.mk=m;g.at=Date.now();save();bg.close();render();toast('目標を保存しました')};
+}
+
+/* ---------- グラフ ---------- */
+function stuGraph(){
+  const st=ST(),club=st.club,W=st.logs.filter(e=>e.t!=='r').sort((a,b)=>a.d.localeCompare(b.d));
+  if(!st.logs.length)return `<section class="card"><h2>📈 グラフ</h2><div class="muted">記録を書くと、ここにグラフが出ます。</div></section>`;
+  const last=W.slice(-14);
+  const m=ym(today()),pm=ym(addDays(m+'-01',-1));
+  const axM=(mm)=>club.ax.map(a=>avg(W.filter(e=>ym(e.d)===mm).map(e=>e.x&&e.x[a[0]])));
+  const C=st.logs.slice().sort((a,b)=>a.d.localeCompare(b.d)).slice(-14);
+  const wk=lastWeeks(8);
+  const mins=wk.map(k=>st.logs.filter(e=>e.t!=='r'&&weekKey(e.d)===k).reduce((a,e)=>a+(+e.n||0),0));
+  return `
+  <section class="card"><h2>⭐ 自己評価のうつりかわり <span class="sub">最近${last.length}回</span></h2>
+    ${last.length?lineChart({labels:last.map(e=>fd(e.d).replace(/\(.\)/,'')),series:club.ax.map((a,i)=>({name:a[1],color:COLORS[i%6],vals:last.map(e=>e.x&&e.x[a[0]]||null)}))}):'<div class="muted small">練習の記録がまだありません</div>'}
+  </section>
+  <section class="card"><h2>🕸 今月と先月のくらべっこ</h2>
+    ${radar({labels:club.ax.map(a=>a[1]),series:[{name:'先月',color:'#9aa5b1',vals:axM(pm)},{name:'今月',color:'#f26b1d',vals:axM(m)}]})||'<div class="muted small">観点が3つ以上のときに出ます</div>'}
+  </section>
+  <section class="card"><h2>💡 体調・気持ち <span class="sub">最近${C.length}日</span></h2>
+    ${lineChart({labels:C.map(e=>fd(e.d).replace(/\(.\)/,'')),series:[{name:'体調',color:'#22a06b',vals:C.map(e=>e.c||null)},{name:'気持ち',color:'#2f7de1',vals:C.map(e=>e.m||null)}]})}
+  </section>
+  <section class="card"><h2>⏱ 週ごとの練習時間</h2>
+    ${barChart({labels:wk.map(k=>fd(k).replace(/\(.\)/,'')+'〜'),vals:mins.map(v=>Math.round(v/6)/10),unit:'h'})}
+    <div class="small muted">単位：時間（月曜はじまりの週）</div>
+  </section>`;
+}
+
+/* ---------- 送る ---------- */
+let sendRange='unsent',sendBox=null;
+function sendList(){const st=ST();const L=myLogs();
+  if(sendRange==='unsent')return L.filter(e=>!e.sent);
+  const n=+sendRange;return L.filter(e=>dayDiff(e.d,today())<n);}
+function stuSend(){
+  const st=ST(),L=sendList();
+  return `<section class="card"><h2>📮 顧問の先生に送る</h2>
+    <div class="small muted">記録をリンクにまとめて、ふだんのチャット（ロイロノート・Teams・LINE など）で先生に送ります。</div>
+    <label class="f">送る記録</label>
+    <div class="chips">${[['unsent','まだ送っていない分'],['7','最近7日'],['30','最近30日']].map(([k,l])=>`<button class="chip ${sendRange===k?'on':''}" data-act="sendRange" data-v="${k}">${l}</button>`).join('')}</div>
+    <div style="margin:12px 0" class="small">${L.length?`<b>${L.length}件</b>：${L.slice(0,10).map(e=>fd(e.d)).join('、')}${L.length>10?' ほか':''}`:'<span class="muted">送る記録がありません</span>'}</div>
+    <button class="btn main big wide" data-act="makeSend" ${L.length?'':'disabled'}>送るリンクをつくる</button>
+    <div id="sendOut"></div>
+    ${!st.club.from?'<div class="note y" style="margin-top:12px">顧問の先生のリンクから始めていないので、先生が取りこむときに確認が出ます（問題なく取りこめます）。</div>':''}
+  </section>
+  <section class="card"><h2>💬 先生からのコメントリンク</h2>
+    <div class="small muted">先生から届いた「コメントリンク」は、開くだけで「きろく」に入ります。開けないときはここに貼ってください。</div>
+    <textarea id="cmPaste" rows="2" placeholder="https://…#c=…" style="margin-top:8px"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" data-act="cmPaste">取りこむ</button></div>
+  </section>`;
+}
+async function makeSend(){
+  const st=ST(),club=st.club,L=sendList();if(!L.length)return;
+  const ax=club.ax.map(a=>a[0]),qs=club.qs.map(q=>q[0]);
+  const P={v:1,k:club.k||'',sid:st.me.sid,nm:st.me.nm,gr:st.me.gr||'',go:[st.goals.big||'',st.goals.month||'',st.goals.mk||''],ax,qs,
+    L:L.map(e=>{const r=[e.id,e.d,e.t,e.c||0,e.m||0,e.s||0,e.n||0,ax.map(k=>e.x&&e.x[k]||0),qs.map(k=>e.a&&e.a[k]||'')];if(e.g||e.nt)r.push(e.g?[e.g.o,e.g.r,e.g.sc]:0,e.nt||'');return r})};
+  const url=BASE()+'#r='+await packCode(P);
+  let qr='';try{if(url.length<800)qr=qrSVG(url)}catch(_){}
+  const msg=`【ブカツノート】${st.me.nm}のふりかえり（${L.length}件：${fd(L[L.length-1].d)}〜${fd(L[0].d)}）\n${url}`;
+  const ids=new Set(L.map(e=>e.id));
+  const mark=()=>{st.logs.forEach(e=>{if(ids.has(e.id))e.sent=true});save();};
+  const box=$('#sendOut');if(!box)return;
+  box.innerHTML=`<div class="sect"><h4>できました！ 先生に送ってください</h4>
+    <div class="urlbox">${esc(url)}</div>
+    <div class="row">${navigator.share?'<button class="btn main" id="sShare">共有する</button>':''}<button class="btn ${navigator.share?'':'main'}" id="sCopy">送る文をコピー</button>${qr?'<button class="btn ghost" id="sQR">QRを見せる</button>':''}</div>
+    <div class="small muted" style="margin-top:8px">コピーしたら、チャットに貼りつけて送ります。送ったら「送った」にします。</div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" id="sDone">✅ 送った</button></div></div>`;
+  const done=()=>{mark();toast('送った記録にしました');render()};
+  box.querySelector('#sCopy').onclick=()=>{copyText(msg,'コピーしました。チャットに貼って送ってください')};
+  const sh=box.querySelector('#sShare');if(sh)sh.onclick=async()=>{try{await navigator.share({text:msg});done()}catch(_){}};
+  const q=box.querySelector('#sQR');if(q)q.onclick=()=>bigQR(`${st.me.nm}のふりかえり`,qr);
+  box.querySelector('#sDone').onclick=done;
+}
+
+/* ---------- せってい（部員） ---------- */
+function stuSet(){
+  const st=ST(),club=st.club;
+  return `<section class="card"><h2>👤 わたし</h2>
+    <div>${esc(st.me.nm)} <span class="muted">${esc(st.me.gr||'')}</span></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" data-act="stuEditMe">名前・学年をなおす</button></div></section>
+  <section class="card"><h2>🏷 部活の設定</h2>
+    <div><b>${esc(club.name||'（名前なし）')}</b> <span class="tag">${esc((PRESETS[club.p]||{}).n||'')}</span></div>
+    <div class="small muted" style="margin-top:6px">自己評価の観点：${club.ax.map(a=>esc(a[1])).join('・')}<br>ふりかえりの質問：${club.qs.map(q=>esc(q[1])).join('／')}</div>
+    <div class="small muted" style="margin-top:6px">${club.from?'顧問の先生のリンクで決まっています。先生が変えたときは、新しいリンクを開くと変わります。':'自分で決めた設定です。顧問の先生のリンクを開くと、先生の設定に変わります（記録は消えません）。'}</div>
+  </section>
+  <section class="card"><h2>💾 バックアップ</h2>
+    <div class="small muted">機種変更のときや、念のために。ファイルに保存して、あとで戻せます。</div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="backup">ファイルに保存</button><label class="btn ghost">ファイルから戻す<input type="file" accept=".json,application/json" data-act="restore" hidden></label></div>
+  </section>
+  <section class="card"><h2>🔁 そのほか</h2>
+    <div class="row"><button class="btn sm ghost" data-act="toCoach">顧問の画面に切りかえ</button><button class="btn sm warn" data-act="wipe">すべて消す</button></div>
+  </section>
+  ${footer()}`;
+}
+function footer(){return `<div class="small muted" style="text-align:center;margin:18px 0">ブカツノート v1.0 ・ データはこの端末の中だけに保存されます</div>`}
+
+/* =========================================================
+   顧問
+   ========================================================= */
+const CO=()=>S.coach;
+const mLogs=m=>Object.values(m.logs||{}).sort((a,b)=>b.d.localeCompare(a.d));
+function renderCoach(){
+  const co=CO();
+  if(!co.club){$('#tabs').hidden=true;$('#app').innerHTML=`<div class="wrap">${header('顧問の画面')}${coachSetup()}</div>`;return}
+  const tab=S.tab.coach;
+  const nAlert=co.members.filter(m=>flags(m).some(f=>f.lv==='r')).length;
+  const tabs=[['mem','👥','部員',nAlert],['sum','📊','まとめ'],['col','📲','集める'],['set','⚙️','せってい']];
+  $('#tabs').hidden=false;
+  $('#tabsIn').innerHTML=tabs.map(([k,i,l,b])=>`<button class="${tab===k?'on':''}" data-tab="${k}"><i>${i}</i>${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('');
+  const body=({mem:coMembers,sum:coSummary,col:coCollect,set:coSet})[tab]||coMembers;
+  $('#app').innerHTML=`<div class="wrap">${header(`顧問の画面・${esc(co.club.name||'部活')}`)}${body()}</div>`;
+}
+function coachSetup(){
+  return `<section class="card"><h2>📋 部活をつくる</h2>
+    <label class="f">部活の名前</label><input id="csName" placeholder="例：男子バスケットボール部">
+    <label class="f">部活のタイプ（自己評価の観点が決まります。あとで変えられます）</label>
+    <div class="chips" id="csType">${Object.entries(PRESETS).map(([k,p],i)=>`<button class="chip ${i===0?'on':''}" data-p="${k}">${p.n}</button>`).join('')}</div>
+    <div class="small muted" id="csAx" style="margin-top:8px">観点：${PRESETS.sport.ax.map(a=>a[1]).join('・')}</div>
+    <div class="row" style="margin-top:16px"><button class="btn main big wide" data-act="coCreate">つくる</button></div>
+  </section>
+  <section class="card"><h2>🔎 使い方の流れ</h2>${flowHTML()}</section>`;
+}
+function flowHTML(){return `<ol style="margin:0;padding-left:1.3em">
+  <li><b>配る</b>：「集める」タブのQRコード・リンクを部員に配ります。</li>
+  <li><b>書く</b>：部員は毎日、体調・自己評価・ふりかえりを自分のスマホに記録します。</li>
+  <li><b>送る</b>：部員は週に1回など、記録を「リンク」にしてチャットで送ります。</li>
+  <li><b>見る</b>：先生はリンクを開く（または貼りつける）だけ。体調や気持ちが下がっている部員が上に出ます。</li>
+  <li><b>返す</b>：部員を選んでスタンプ＋ひとことを「コメントリンク」で返せます。</li></ol>
+  <div class="small muted" style="margin-top:8px">サーバーを使わないので、部員の記録はこの端末の中だけにあります。</div>`}
+function flags(m){
+  const L=mLogs(m),f=[];
+  if(!L.length){f.push({t:'まだ届いていない',lv:'y'});return f}
+  const last=L[0],ago=dayDiff(last.d,today());
+  if(ago>=7)f.push({t:`${ago}日届いていない`,lv:'y'});
+  if(ago<7){
+    if(last.c&&last.c<=2)f.push({t:'体調 '+FACES[last.c-1],lv:'r'});
+    if(last.m&&last.m<=2)f.push({t:'気持ち '+FACES[last.m-1],lv:'r'});
+    if(last.s&&last.s<=5)f.push({t:'睡眠が少ない',lv:'y'});
+    const club=CO().club,W=L.filter(e=>e.t!=='r').slice(0,3).map(e=>axAvg(e,club));
+    if(W.length===3&&W.every(v=>v!=null)&&W[0]<W[1]&&W[1]<W[2])f.push({t:'自己評価が下がり気味',lv:'y'});
+    const rest=L.filter(e=>dayDiff(e.d,today())<7&&e.t==='r').length;if(rest>=3)f.push({t:`休み${rest}回/週`,lv:'y'});
+  }
+  return f;
+}
+function memberSort(a,b){const ga=parseInt(a.gr)||9,gb=parseInt(b.gr)||9;return ga-gb||String(a.nm).localeCompare(String(b.nm),'ja')}
+function coMembers(){
+  const co=CO(),M=co.members.slice().sort(memberSort);
+  if(!M.length)return `<section class="card"><h2>👥 部員</h2><div class="muted">まだ部員がいません。</div>
+    <div class="row" style="margin-top:12px"><button class="btn main" data-tab="col">📲 部員にリンクを配る</button><button class="btn" data-act="rosterEdit">名簿を入れる</button><button class="btn ghost" data-act="demo">見本を入れてみる</button></div></section>`;
+  const days=[...Array(14)].map((_,i)=>addDays(today(),i-13));
+  const al=M.map(m=>({m,f:flags(m)})).filter(x=>x.f.length).sort((a,b)=>(b.f.some(f=>f.lv==='r')-a.f.some(f=>f.lv==='r')));
+  return `
+  ${al.length?`<section class="card"><h2>🚩 気にかけたい部員 <span class="sub">いちばん新しい記録から</span></h2>
+    ${al.map(({m,f})=>`<button class="alert" data-act="openMember" data-id="${m.id}"><b style="min-width:6em">${esc(m.nm)}</b><span class="row" style="gap:5px">${f.map(x=>`<span class="tag ${x.lv}">${esc(x.t)}</span>`).join('')}</span></button>`).join('')}
+  </section>`:''}
+  <section class="card"><h2>👥 部員の記録 <span class="sub">最近14日・${M.length}人</span></h2>
+    <div class="grid"><table><thead><tr><th></th>${days.map(d=>`<th class="wk${pd(d).getDay()}">${pd(d).getDate()}<br>${WD[pd(d).getDay()]}</th>`).join('')}</tr></thead><tbody>
+    ${M.map(m=>{const by={};mLogs(m).forEach(e=>{by[e.d]=e});return `<tr class="m" data-act="openMember" data-id="${m.id}"><td class="nm">${esc(m.nm)}</td>${days.map(d=>{const e=by[d];if(!e)return '<td></td>';
+      if(e.t==='r')return `<td><span class="dot rest" title="休み">休</span></td>`;
+      return `<td><span class="dot c${e.c||0}" title="${fd(d)} ${typeName(e.t,co.club)} 体調${e.c||'—'} 気持ち${e.m||'—'}">${e.t==='g'?'★':''}</span></td>`}).join('')}</tr>`}).join('')}
+    </tbody></table></div>
+    <div class="legend"><span><span class="dot c5"></span>体調よい</span><span><span class="dot c3"></span>ふつう</span><span><span class="dot c1"></span>わるい</span><span><span class="dot rest">休</span>休み</span><span>★ ${esc(co.club.gl)}</span></div>
+    <div class="small muted" style="margin-top:6px">名前をタップすると、ふりかえりを読んだりコメントを返したりできます。</div>
+  </section>`;
+}
+function openMember(id){
+  const co=CO(),club=co.club,m=co.members.find(x=>x.id===id);if(!m)return;
+  const L=mLogs(m),W=L.filter(e=>e.t!=='r').slice(0,14).reverse(),C=L.slice(0,14).reverse();
+  const f=flags(m),go=m.go||[];
+  const bg=sheet(`<h3>${esc(m.nm)} <span class="small muted">${esc(m.gr||'')}</span></h3>
+    <div class="row" style="gap:5px">${f.map(x=>`<span class="tag ${x.lv}">${esc(x.t)}</span>`).join('')}${m.at?`<span class="small muted">最後に届いた日：${fd(ds(new Date(m.at)))}</span>`:''}</div>
+    ${go[0]||go[1]?`<div class="sect"><h4>🎯 目標</h4>${go[0]?`<div class="goal"><div class="gl">大会・発表</div><div class="gv">${esc(go[0])}</div></div>`:''}${go[1]?`<div class="goal"><div class="gl">${go[2]&&go[2]!==ym(today())?'先月':'今月'}</div><div class="gv">${esc(go[1])}</div></div>`:''}</div>`:''}
+    ${W.length?`<div class="sect"><h4>⭐ 自己評価</h4>${lineChart({labels:W.map(e=>fd(e.d).replace(/\(.\)/,'')),series:club.ax.map((a,i)=>({name:a[1],color:COLORS[i%6],vals:W.map(e=>e.x&&e.x[a[0]]||null)})),h:150})}</div>`:''}
+    ${C.length?`<div class="sect"><h4>💡 体調・気持ち</h4>${lineChart({labels:C.map(e=>fd(e.d).replace(/\(.\)/,'')),series:[{name:'体調',color:'#22a06b',vals:C.map(e=>e.c||null)},{name:'気持ち',color:'#2f7de1',vals:C.map(e=>e.m||null)}],h:140})}</div>`:''}
+    <div class="sect"><h4>💬 コメントを返す</h4>
+      <div class="chips" id="mSt">${STAMPS.map(s=>`<button class="chip" data-v="${s}" style="font-size:20px;padding:4px 10px">${s}</button>`).join('')}</div>
+      <textarea id="mTx" rows="2" style="margin-top:8px" placeholder="例：サーブ練習の工夫がいいね。睡眠も大事にしよう。"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn main" id="mMake">コメントリンクをつくる</button></div>
+      <div id="mOut"></div>
+      ${(m.cm||[]).length?`<details style="margin-top:8px"><summary class="small">これまでのコメント（${m.cm.length}件）</summary>${m.cm.slice().reverse().map(c=>cmHTML(c)).join('')}</details>`:''}
+    </div>
+    <div class="sect"><h4>📚 ふりかえり（${L.length}件）</h4>
+      ${L.length?L.slice(0,30).map(e=>`<div class="entry"><div class="eh"><span class="ed">${fd(e.d)}</span>${typeTag(e.t,club)}<span title="体調">体調${e.c?FACES[e.c-1]:'—'}</span><span title="気持ち">気持ち${e.m?FACES[e.m-1]:'—'}</span>${e.s?`<span class="small muted">睡眠${e.s<=5?'5h以下':e.s>=9?'9h以上':e.s+'h'}</span>`:''}${e.t!=='r'&&e.n?`<span class="small muted">${hm(+e.n)}</span>`:''}</div>${entryDetail(e,club)}</div>`).join(''):'<div class="small muted">まだ届いていません</div>'}
+    </div>
+    <div class="row" style="margin-top:6px"><button class="btn sm" id="mPrint">🖨 個人の記録を印刷</button><button class="btn sm ghost" id="mRen">名前・学年をなおす</button><button class="btn sm ghost" id="mDel">この部員を消す</button></div>`);
+  let stamp='';
+  bg.querySelectorAll('#mSt .chip').forEach(b=>b.onclick=()=>{stamp=stamp===b.dataset.v?'':b.dataset.v;bg.querySelectorAll('#mSt .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===stamp))});
+  bg.querySelector('#mMake').onclick=async()=>{
+    const t=bg.querySelector('#mTx').value.trim();if(!t&&!stamp){toast('スタンプかコメントを入れてください');return}
+    if(!m.sid){toast('この部員からまだ記録が届いていないので、コメントリンクはつくれません');return}
+    const c={t,st:stamp,at:Date.now(),d:L[0]?.d||''};
+    const url=BASE()+'#c='+await packCode({v:1,k:club.k,to:m.sid,nm:m.nm,...c});
+    m.cm=(m.cm||[]).concat([c]);save();
+    const msg=`${m.nm}さんへ　ブカツノートのコメントです（開くと記録に入ります）\n${url}`;
+    let qr='';try{if(url.length<700)qr=qrSVG(url)}catch(_){}
+    bg.querySelector('#mOut').innerHTML=`<div class="urlbox">${esc(url)}</div><div class="row"><button class="btn" id="mCopy">送る文をコピー</button>${qr?'<button class="btn ghost" id="mQR">QRを見せる</button>':''}</div>`;
+    bg.querySelector('#mCopy').onclick=()=>copyText(msg,'コピーしました。部員とのチャットに貼って送ってください');
+    const q=bg.querySelector('#mQR');if(q)q.onclick=()=>bigQR(`${m.nm}さんへのコメント`,qr);
+  };
+  bg.querySelector('#mPrint').onclick=()=>printMember(m);
+  bg.querySelector('#mRen').onclick=()=>{const nm=prompt('名前',m.nm);if(nm==null)return;const gr=prompt('学年（例：2年）',m.gr||'');m.nm=nm.trim()||m.nm;if(gr!=null)m.gr=gr.trim();m.lock=true;save();bg.close();render();openMember(m.id)};
+  bg.querySelector('#mDel').onclick=()=>{if(!confirm(`${m.nm}さんと、届いた記録をすべて消しますか？`))return;co.members=co.members.filter(x=>x!==m);save();bg.close();render();toast('消しました')};
+}
+function coSummary(){
+  const co=CO(),club=co.club,M=co.members;
+  const all=M.flatMap(m=>mLogs(m).map(e=>({...e,_m:m})));
+  if(!all.length)return `<section class="card"><h2>📊 まとめ</h2><div class="muted">部員の記録が届くと、ここに部全体のようすが出ます。</div></section>`;
+  const w7=all.filter(e=>dayDiff(e.d,today())<7);
+  const wk=lastWeeks(8);
+  const byW=k=>all.filter(e=>weekKey(e.d)===k);
+  const m=ym(today()),pm=ym(addDays(m+'-01',-1));
+  const axM=mm=>club.ax.map(a=>avg(all.filter(e=>e.t!=='r'&&ym(e.d)===mm).map(e=>e.x&&e.x[a[0]])));
+  const games=all.filter(e=>e.t==='g'&&e.g).sort((a,b)=>b.d.localeCompare(a.d));
+  return `
+  <section class="card"><h2>📊 この7日間</h2>
+    <div class="stats">
+      <div class="stat"><b>${new Set(w7.map(e=>e._m.id)).size}<small style="font-size:13px">/${M.length}人</small></b><span>記録した部員</span></div>
+      <div class="stat"><b>${r1(avg(w7.map(e=>e.c||null)))}</b><span>体調の平均</span></div>
+      <div class="stat"><b>${r1(avg(w7.map(e=>e.m||null)))}</b><span>気持ちの平均</span></div>
+    </div>
+  </section>
+  <section class="card"><h2>⭐ 部全体の自己評価 <span class="sub">週ごとの平均</span></h2>
+    ${lineChart({labels:wk.map(k=>fd(k).replace(/\(.\)/,'')+'〜'),series:club.ax.map((a,i)=>({name:a[1],color:COLORS[i%6],vals:wk.map(k=>{const v=avg(byW(k).filter(e=>e.t!=='r').map(e=>e.x&&e.x[a[0]]));return v==null?null:Math.round(v*10)/10})}))})}
+  </section>
+  <section class="card"><h2>💡 部全体の体調・気持ち <span class="sub">週ごとの平均</span></h2>
+    ${lineChart({labels:wk.map(k=>fd(k).replace(/\(.\)/,'')+'〜'),series:[{name:'体調',color:'#22a06b',vals:wk.map(k=>{const v=avg(byW(k).map(e=>e.c||null));return v==null?null:Math.round(v*10)/10})},{name:'気持ち',color:'#2f7de1',vals:wk.map(k=>{const v=avg(byW(k).map(e=>e.m||null));return v==null?null:Math.round(v*10)/10})}]})}
+  </section>
+  <section class="card"><h2>🕸 今月と先月</h2>${radar({labels:club.ax.map(a=>a[1]),series:[{name:'先月',color:'#9aa5b1',vals:axM(pm)},{name:'今月',color:'#f26b1d',vals:axM(m)}]})||'<div class="muted small">観点が3つ以上のときに出ます</div>'}</section>
+  ${games.length?`<section class="card"><h2>🏆 ${esc(club.gl)}の記録</h2>${[...new Map(games.map(e=>[e.d+'|'+(e.g.o||''),e])).values()].slice(0,10).map(e=>`<div class="entry"><div class="eh"><span class="ed">${fd(e.d)}</span><b>${esc(e.g.o||'')}</b>${e.g.r?`<span class="tag ${e.g.r==='勝ち'?'g':e.g.r==='負け'?'r':''}">${esc(e.g.r)}</span>`:''}<span>${esc(e.g.sc||'')}</span></div></div>`).join('')}</section>`:''}
+  <section class="card"><h2>📤 書き出し</h2>
+    <div class="small muted">すべての記録を表（CSV）にします。Excelで開けます。</div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="csv">CSVで保存</button></div>
+  </section>`;
+}
+let qCache='';
+async function qLink(){const c=CO().club;return BASE()+'#q='+await packCode({v:1,k:c.k,n:c.name,p:c.p,ax:c.ax,qs:c.qs,gl:c.gl})}
+function coCollect(){
+  return `<section class="card"><h2>📲 ① 部員に配る</h2>
+    <div class="small muted">部員はQRコードを読みとるか、リンクを開くだけで始められます。アプリを入れる必要はありません。</div>
+    <div id="distBox"><div class="muted small" style="margin:12px 0">つくっています…</div></div>
+  </section>
+  <section class="card"><h2>📥 ② 届いたリンクを取りこむ</h2>
+    <div class="small muted">部員から届いたリンクは、<b>開くだけで</b>取りこまれます。チャットの文をまとめてコピーして、ここに貼っても取りこめます（何人分でもOK）。</div>
+    <textarea id="impTx" rows="4" placeholder="ここに貼りつけ（#r= の入ったリンク）" style="margin-top:8px"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn main" data-act="import">取りこむ</button></div>
+  </section>
+  <section class="card"><h2>🖨 紙のふりかえりシート</h2>
+    <div class="small muted">スマホを使わない部員や、合宿・遠征用に。1枚で1週間分（A4）です。観点と質問はこのアプリの設定と同じです。</div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="printSheet">印刷する</button></div>
+  </section>`;
+}
+async function fillDist(){
+  const box=$('#distBox');if(!box)return;const co=CO();
+  const url=await qLink();let qr='';try{qr=qrSVG(url)}catch(_){}
+  if(!$('#distBox'))return;
+  box.innerHTML=`${qr?`<div class="qrbig">${qr}</div>`:'<div class="note y" style="margin:10px 0">設定が長くてQRコードにできません。リンクを配ってください。</div>'}
+    <div class="urlbox">${esc(url)}</div>
+    <div class="row"><button class="btn main" id="dCopy">配る文をコピー</button>${qr?'<button class="btn" id="dBig">大きく映す</button>':''}<button class="btn ghost" id="dTry">部員の画面を見てみる</button></div>
+    ${isLocal()?'<div class="note y" style="margin-top:10px">いまは試し用の場所で開いています。部員の端末からは開けません。公開版のアプリから配ってください。</div>':''}
+    <div class="small muted" style="margin-top:8px">観点や質問を変えたら、配りなおしてください（部員の記録は消えません）。</div>`;
+  box.querySelector('#dCopy').onclick=()=>copyText(`【${co.club.name||'部活'}】ブカツノートで毎日の練習をふりかえろう！\n①下のリンクを開いて名前を入れる\n②練習のあとに「今日のふりかえり」を書く\n③週に1回、「送る」でリンクをつくって先生に送る\n${url}`,'配る文をコピーしました');
+  const b=box.querySelector('#dBig');if(b)b.onclick=()=>bigQR(`${co.club.name||'部活'} ブカツノート`,qr);
+  box.querySelector('#dTry').onclick=()=>tryStudent(url);
+}
+function tryStudent(url){
+  if(!confirm('この端末を部員の画面に切りかえて、ためしてみますか？\n（顧問のデータはそのまま残ります。「せってい」から顧問の画面にもどれます）'))return;
+  location.hash=url.split('#')[1];
+}
+function coSet(){
+  const co=CO(),club=co.club;
+  return `<section class="card"><h2>🏷 部活の設定</h2>
+    <label class="f">部活の名前</label><input id="setName" value="${esc(club.name)}">
+    <label class="f">部活のタイプ</label><div class="chips">${Object.entries(PRESETS).map(([k,p])=>`<button class="chip ${club.p===k?'on':''}" data-act="setPreset" data-p="${k}">${p.n}</button>`).join('')}</div>
+    <label class="f">試合・本番のよび方</label><input id="setGl" value="${esc(club.gl)}" placeholder="例：試合／本番／大会">
+    <label class="f">自己評価の観点（2〜6こ）</label>
+    <div id="axEd">${club.ax.map((a,i)=>`<div class="edrow"><input data-ax="${i}" value="${esc(a[1])}" maxlength="12"><button data-act="axDel" data-i="${i}" ${club.ax.length<=2?'disabled':''}>−</button></div>`).join('')}</div>
+    ${club.ax.length<6?'<button class="btn sm" data-act="axAdd">＋ 観点を足す</button>':''}
+    <label class="f">ふりかえりの質問（1〜5こ）</label>
+    <div id="qsEd">${club.qs.map((q,i)=>`<div class="edrow"><input data-qs="${i}" value="${esc(q[1])}" maxlength="40"><button data-act="qsDel" data-i="${i}" ${club.qs.length<=1?'disabled':''}>−</button></div>`).join('')}</div>
+    ${club.qs.length<5?'<div class="row"><button class="btn sm" data-act="qsAdd">＋ 質問を足す</button><button class="btn sm ghost" data-act="qsIdea">質問の例</button></div>':''}
+    <div class="row" style="margin-top:14px"><button class="btn main" data-act="saveClub">保存する</button></div>
+    <div class="small muted" style="margin-top:8px">変えたら「集める」タブから配りなおしてください。</div>
+  </section>
+  <section class="card"><h2>👥 名簿</h2>
+    <div class="small muted">先に名簿を入れておくと、まだ送っていない部員もわかります。部員から届いた名前と同じ名前に結びつきます（空白は無視）。入れなくても、届いた順に自動で増えます。</div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="rosterEdit">名簿を入れる・なおす</button><span class="small muted">いま ${co.members.length}人</span></div>
+  </section>
+  <section class="card"><h2>💾 バックアップ</h2>
+    <div class="small muted">部員の記録はこの端末の中だけにあります。ときどきファイルに保存してください。</div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="backup">ファイルに保存</button><label class="btn ghost">ファイルから戻す<input type="file" accept=".json,application/json" data-act="restore" hidden></label><button class="btn ghost" data-act="csv">CSVで保存</button></div>
+  </section>
+  <section class="card"><h2>🔁 そのほか</h2>
+    <div class="row"><button class="btn sm ghost" data-act="toStu">部員の画面に切りかえ</button><button class="btn sm ghost" data-act="demo">見本を入れる</button><button class="btn sm warn" data-act="wipe">すべて消す</button></div>
+  </section>
+  ${footer()}`;
+}
+const Q_IDEAS=['今日よかったこと・できたこと','うまくいかなかったこと・課題','次の練習でやること','仲間・先輩から学んだこと','チームのためにできたこと','今日いちばん集中できた場面','明日の自分へひとこと','顧問の先生に伝えたいこと'];
+function rosterEdit(){
+  const co=CO();
+  const cur=co.members.slice().sort(memberSort).map(m=>(m.gr?m.gr+' ':'')+m.nm).join('\n');
+  const bg=sheet(`<h3>👥 名簿を入れる</h3>
+    <div class="small muted">1行に1人。「2年 山田 太郎」のように学年を前につけられます。Excelからそのまま貼ってもOK。</div>
+    <textarea id="roTx" rows="10" style="margin-top:8px" placeholder="1年 佐藤 花子&#10;2年 鈴木 一郎">${esc(cur)}</textarea>
+    <div class="small muted" style="margin-top:6px">ここから消した名前の部員は、届いた記録がなければ名簿から外れます（記録がある部員は残ります）。</div>
+    <div class="row" style="margin-top:12px"><button class="btn main big wide" id="roGo">保存する</button></div>`);
+  bg.querySelector('#roGo').onclick=()=>{
+    const lines=bg.querySelector('#roTx').value.split(/\r?\n/).map(s=>s.replace(/\t/g,' ').trim()).filter(Boolean);
+    const keep=new Set();
+    lines.forEach(l=>{let gr='',nm=l;const mm=l.match(/^([1-6１-６]\s*年|[1-6１-６])[\s　,、]+(.+)$/);if(mm){gr=mm[1].replace(/[１-６]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/\s/g,'');if(!/年$/.test(gr))gr+='年';nm=mm[2]}
+      nm=nm.replace(/,/g,' ').trim();let m=co.members.find(x=>nk(x.nm)===nk(nm));
+      if(!m){m={id:'r'+rid(),nm,gr,logs:{},cm:[]};co.members.push(m)}else if(gr)m.gr=gr;
+      m.lock=true;keep.add(m)});
+    co.members=co.members.filter(m=>keep.has(m)||Object.keys(m.logs||{}).length);
+    save();bg.close();render();toast(`名簿を保存しました（${co.members.length}人）`);
+  };
+}
+async function importText(text,quiet){
+  const co=CO();if(!co.club){toast('先に顧問の画面で部活をつくってから、リンクを開いてください');return 0}
+  const codes=[...new Set([...String(text).matchAll(/#r=([A-Za-z0-9_\-]+)/g)].map(m=>m[1]))];
+  if(!codes.length){toast('部員のリンク（#r=）が見つかりませんでした');return 0}
+  let ok=0,bad=0,add=0,ent=0;const other=[];const packs=[];
+  for(const c of codes){let o;try{o=await unpackCode(c)}catch(_){bad++;continue}if(!o||!o.sid||!Array.isArray(o.L)){bad++;continue}if(o.k!==co.club.k)other.push(o);else packs.push(o)}
+  if(other.length&&confirm(`${other.length}人分は、別の部活のリンクか、先生のリンクから始めていない部員の記録です（${other.map(o=>o.nm).join('、')}）。取りこみますか？`))packs.push(...other);
+  for(const o of packs){
+    let m=co.members.find(x=>x.sid===o.sid)||co.members.find(x=>!x.sid&&nk(x.nm)===nk(o.nm));
+    if(!m){m={id:'m'+rid(),nm:o.nm,gr:o.gr,logs:{},cm:[]};co.members.push(m);add++}
+    m.sid=o.sid;if(!m.lock){m.nm=o.nm;m.gr=o.gr}else if(!m.gr&&o.gr)m.gr=o.gr;
+    m.go=o.go;m.at=Date.now();m.logs=m.logs||{};
+    o.L.forEach(r=>{const [id,d,t,c,mo,s,n,xs,as,g,nt]=r;
+      const e={id,d,t,c,m:mo,s,n,x:{},a:{}};
+      (o.ax||[]).forEach((k,i)=>{if(xs&&xs[i])e.x[k]=xs[i]});
+      (o.qs||[]).forEach((k,i)=>{if(as&&as[i])e.a[k]=as[i]});
+      if(g)e.g={o:g[0]||'',r:g[1]||'',sc:g[2]||''};if(nt)e.nt=nt;
+      Object.keys(m.logs).forEach(k=>{if(m.logs[k].d===d&&k!==id)delete m.logs[k]});
+      m.logs[id]=e;ent++});
+    ok++;
+  }
+  save();render();
+  const msg=`${ok}人分・${ent}件を取りこみました${add?`（新しい部員${add}人）`:''}${bad?`・読めないリンク${bad}件`:''}`;
+  if(!quiet)toast(msg);return ok;
+}
+async function importComment(code){
+  const st=ST();let o;try{o=await unpackCode(code)}catch(_){toast('コメントリンクが読めませんでした');return}
+  if(!st.me){toast('先にブカツノートを始めてから、コメントリンクを開いてください');return}
+  if(o.to!==st.me.sid&&!confirm(`このコメントは「${o.nm}」さんあてのようです。この端末に入れますか？`))return;
+  if(st.cm.some(c=>c.at===o.at)){toast('このコメントはもう入っています');return}
+  st.cm.push({t:o.t||'',st:o.st||'',at:o.at||Date.now(),d:o.d||''});S.role='stu';S.tab.stu='home';save();render();toast('💬 顧問の先生からコメントが届きました！');
+}
+async function importClub(code){
+  let o;try{o=await unpackCode(code)}catch(_){toast('リンクが読めませんでした');render();return}
+  if(!o||!Array.isArray(o.ax)){toast('ブカツノートのリンクではないようです');render();return}
+  const st=ST();
+  if(st.club&&st.club.k===o.k&&st.me){st.club=Object.assign(st.club,{name:o.n,p:o.p,ax:o.ax,qs:o.qs,gl:o.gl,from:1});S.role='stu';save();render();toast('部活の設定を新しくしました');return}
+  if(st.club&&st.me&&st.logs.length&&!confirm(`「${o.n||'部活'}」の設定に変えますか？（これまでの記録は消えません）`)){render();return}
+  st.club={k:o.k,name:o.n||'',p:o.p||'sport',ax:o.ax,qs:o.qs,gl:o.gl||'試合',from:1};S.role='stu';save();render();
+  if(st.me)toast(`「${o.n||'部活'}」の設定になりました`);
+}
+
+/* ---------- 書き出し・印刷 ---------- */
+function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCSV(){
+  const co=CO(),club=co.club;if(!club)return;
+  const head=['学年','名前','日付','曜日','種類','体調','気持ち','睡眠(時間)','練習時間(分)',...club.ax.map(a=>a[1]),...club.qs.map(q=>q[1]),'相手・大会','結果','スコア','ひとこと'];
+  const rows=[head];
+  co.members.slice().sort(memberSort).forEach(m=>mLogs(m).slice().reverse().forEach(e=>rows.push([m.gr||'',m.nm,e.d,WD[pd(e.d).getDay()],typeName(e.t,club),e.c||'',e.m||'',e.s||'',e.t==='r'?'':e.n||'',...club.ax.map(a=>e.x&&e.x[a[0]]||''),...club.qs.map(q=>e.a&&e.a[q[0]]||''),e.g?.o||'',e.g?.r||'',e.g?.sc||'',e.nt||''])));
+  if(rows.length===1){toast('まだ記録がありません');return}
+  download(`ブカツノート_${club.name||'部活'}_${today()}.csv`,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv');toast('CSVを保存しました');
+}
+function doPrint(html){$('#print').innerHTML=html;setTimeout(()=>{window.print()},60)}
+function printSheet(){
+  const club=CO().club||ST().club;const circ='① ② ③ ④ ⑤';
+  const day=()=>`<div class="day"><div class="r1"><span>　　月　　日（　）</span><span>□練習 □${esc(club.gl)} □自主練 □休み</span><span>体調 <span class="circ">${circ}</span></span><span>気持ち <span class="circ">${circ}</span></span><span>睡眠　　時間</span><span>練習　　　分</span></div>
+    <div class="r2"><span>自己評価（5がばっちり）</span>${club.ax.map(a=>`<span>${esc(a[1])} 1 2 3 4 5</span>`).join('')}</div>
+    <div class="r3">${club.qs.map(q=>`<div>${esc(q[1])}</div>`).join('')}</div></div>`;
+  doPrint(`<div class="ps"><h1>部活動ふりかえりシート <small>${esc(club.name||'')}</small></h1>
+    <div class="ph"><div>名前</div><div>今週の目標</div></div>${[...Array(7)].map(day).join('')}</div>`);
+}
+function printMember(m){
+  const club=CO().club,L=mLogs(m).slice().reverse(),go=m.go||[];
+  doPrint(`<div class="pr"><h1>${esc(club.name||'部活動')} ふりかえりの記録　${esc(m.gr||'')} ${esc(m.nm)}</h1>
+    <div>大会・発表の目標：${esc(go[0]||'')}　／　月の目標：${esc(go[1]||'')}</div>
+    <div>記録 ${L.length}件・自己評価の平均 ${club.ax.map(a=>`${esc(a[1])} ${r1(avg(L.map(e=>e.x&&e.x[a[0]])))}`).join('　')}</div>
+    <table><thead><tr><th>日付</th><th>種類</th><th>体調</th><th>気持ち</th>${club.ax.map(a=>`<th>${esc(a[1])}</th>`).join('')}<th>ふりかえり</th></tr></thead><tbody>
+    ${L.map(e=>`<tr><td>${fd(e.d)}</td><td>${esc(typeName(e.t,club))}${e.g&&e.g.o?'<br>'+esc(e.g.o)+' '+esc(e.g.r||'')+' '+esc(e.g.sc||''):''}</td><td>${e.c||''}</td><td>${e.m||''}</td>${club.ax.map(a=>`<td>${e.x&&e.x[a[0]]||''}</td>`).join('')}<td>${club.qs.map(q=>e.a&&e.a[q[0]]?`<b>${esc(q[1])}</b>：${esc(e.a[q[0]])}`:'').filter(Boolean).join('<br>')}${e.nt?esc(e.nt):''}</td></tr>`).join('')}
+    </tbody></table></div>`);
+}
+
+/* ---------- 見本 ---------- */
+function loadDemo(){
+  const co=CO();if(!co.club)co.club=newClub('sport','女子バレーボール部');
+  if(co.members.some(m=>m.demo)&&!confirm('見本の部員をもう一度入れなおしますか？'))return;
+  co.members=co.members.filter(m=>!m.demo);
+  const club=co.club,names=[['2年','佐藤 ひかり'],['2年','鈴木 みお'],['1年','高橋 ゆい'],['1年','田中 あおい'],['2年','伊藤 さくら']];
+  const txt=[['サーブが10本中7本入った','レシーブで足が止まった','ボールの下に早く入る'],['声をたくさん出せた','トスが安定しない','壁打ち50回'],['先輩に教わったフォームでできた','スパイクの助走が合わない','助走のステップを確認'],['最後まで走りきれた','疲れて集中が切れた','早く寝る'],['チームで声をかけあえた','ブロックが遅れた','相手をよく見る']];
+  names.forEach(([gr,nm],i)=>{
+    const m={id:'d'+i,sid:'demo'+i,demo:true,nm,gr,logs:{},cm:[],at:Date.now(),go:['市内大会ベスト4','サーブを安定させる',ym(today())]};
+    for(let k=13;k>=0;k--){const d=addDays(today(),-k),wd=pd(d).getDay();if(wd===0&&k%2)continue;if(Math.random()<.15)continue;
+      const rest=wd===3&&i!==1,game=wd===6;const id='x'+i+'_'+k;
+      let c=Math.min(5,Math.max(1,Math.round(3.6+Math.sin(k+i)*1.1))),mo=Math.min(5,Math.max(1,Math.round(3.4+Math.cos(k*.7+i))));
+      if(i===3&&k<3){c=2;mo=2}
+      const e={id,d,t:rest?'r':game?'g':'p',c,m:mo,s:i===3&&k<3?5:6+((k+i)%3)};
+      if(!rest){e.n=game?180:[90,120,120,150][(k+i)%4];e.x={};club.ax.forEach((a,j)=>e.x[a[0]]=Math.min(5,Math.max(1,Math.round(3+Math.sin(k*.5+j+i)*1.3+(13-k)*.05))));
+        e.a={};club.qs.forEach((q,j)=>{if(txt[i][j])e.a[q[0]]=txt[i][j]});if(game)e.g={o:'〇〇中学校（練習試合）',r:k%2?'勝ち':'負け',sc:k%2?'2-1':'1-2'}}
+      else e.nt='休養日';
+      m.logs[id]=e}
+    co.members.push(m)});
+  S.role='coach';S.tab.coach='mem';save();render();toast('見本の部員5人を入れました（名前をタップしてみてください）');
+}
+
+/* ---------- 使い方 ---------- */
+function openHelp(){
+  sheet(`<h3>📖 ブカツノートの使い方</h3>
+    <div class="sect"><h4>🏃 部員</h4><ol style="margin:0;padding-left:1.3em">
+      <li>顧問の先生のQRコード・リンクを開いて、名前を入れる</li>
+      <li>練習・${esc((S.stu.club||S.coach.club||{gl:'試合'}).gl)}のあとに「今日のふりかえり」を書く（2〜3分）</li>
+      <li>目標を決めて、グラフで自分の成長を見る</li>
+      <li>週に1回など、「送る」でリンクをつくって先生にチャットで送る</li>
+      <li>先生からのコメントリンクを開くと、「きろく」に入ります</li></ol></div>
+    <div class="sect"><h4>📋 顧問</h4>${flowHTML()}</div>
+    <div class="sect"><h4>🔒 データについて</h4><div class="small">記録はそれぞれの端末の中（ブラウザ）だけに保存され、どこのサーバーにも送られません。リンクの中に記録がまとめて入っています。ブラウザのデータを消すと記録も消えるので、ときどき「せってい」からバックアップしてください。</div></div>
+    <div class="sect"><h4>📱 アプリのように使う</h4><div class="small">iPhone は共有ボタン→「ホーム画面に追加」、Android は「︙」→「ホーム画面に追加」で、アイコンから開けます。オフラインでも使えます。</div></div>`);
+}
+
+/* ================= 描画・操作 ================= */
+function render(){
+  if(S.role==='coach')renderCoach();
+  else if(S.role==='stu')renderStu();
+  else renderWelcome();
+  if(S.role==='coach'&&S.tab.coach==='col'&&CO().club)fillDist();
+  document.querySelectorAll('.grid').forEach(g=>g.scrollLeft=g.scrollWidth);
+}
+document.addEventListener('click',async e=>{
+  const tb=e.target.closest('[data-tab]');
+  if(tb&&!e.target.closest('.sheet')){const k=tb.dataset.tab;if(S.role==='coach')S.tab.coach=k;else S.tab.stu=k;save();render();scrollTo(0,0);return}
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const a=t.dataset.act;
+  switch(a){
+    case 'help':openHelp();break;
+    case 'startStu':if(!ST().me||!ST().club)stuSetupSheet('self');else{S.role='stu';save();render()}break;
+    case 'startCoach':S.role='coach';save();render();break;
+    case 'newEntry':openEntry(null,today());break;
+    case 'newEntryOther':openEntry(null,addDays(today(),-1));toast('日付を選んでから書いてください');break;
+    case 'openEntry':openEntry(t.dataset.id);break;
+    case 'editGoals':editGoals();break;
+    case 'sendRange':sendRange=t.dataset.v;render();break;
+    case 'makeSend':await makeSend();break;
+    case 'cmPaste':{const v=($('#cmPaste').value||'').match(/#c=([A-Za-z0-9_\-]+)/);if(!v){toast('コメントリンクが見つかりませんでした');break}await importComment(v[1]);break}
+    case 'stuEditMe':stuSetupSheet('edit');break;
+    case 'toCoach':S.role='coach';save();render();toast('顧問の画面にしました');break;
+    case 'toStu':if(!ST().me||!ST().club){if(CO().club)tryStudent(await qLink());else stuSetupSheet('self')}else{S.role='stu';save();render()}break;
+    case 'coCreate':{const nm=$('#csName').value.trim();const p=document.querySelector('#csType .chip.on')?.dataset.p||'sport';CO().club=newClub(p,nm);S.role='coach';S.tab.coach='col';save();render();toast('部活をつくりました。部員にリンクを配りましょう');break}
+    case 'openMember':openMember(t.dataset.id);break;
+    case 'demo':loadDemo();break;
+    case 'rosterEdit':rosterEdit();break;
+    case 'import':{const n=await importText($('#impTx').value);if(n){$('#impTx')&&($('#impTx').value='')}break}
+    case 'printSheet':printSheet();break;
+    case 'csv':exportCSV();break;
+    case 'setPreset':{const club=CO().club,P=PRESETS[t.dataset.p];if(club.p===t.dataset.p)break;if(!confirm(`「${P.n}」にしますか？観点と試合のよび方が変わります。`))break;club.p=t.dataset.p;club.ax=P.ax.map(x=>x.slice());club.gl=P.gl;save();render();break}
+    case 'axAdd':syncClubInputs();CO().club.ax.push(['a'+rid().slice(0,4),'']);save();render();break;
+    case 'axDel':syncClubInputs();CO().club.ax.splice(+t.dataset.i,1);save();render();break;
+    case 'qsAdd':syncClubInputs();CO().club.qs.push(['q'+rid().slice(0,4),'']);save();render();break;
+    case 'qsDel':syncClubInputs();CO().club.qs.splice(+t.dataset.i,1);save();render();break;
+    case 'qsIdea':{const used=new Set(CO().club.qs.map(q=>q[1]));const ideas=Q_IDEAS.filter(q=>!used.has(q));const bg=sheet(`<h3>質問の例</h3><div class="small muted">タップすると足せます</div><div class="chips" style="margin-top:10px">${ideas.map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`);bg.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{syncClubInputs();const c=CO().club;if(c.qs.length>=5){toast('質問は5つまでです');return}c.qs.push(['q'+rid().slice(0,4),b.dataset.q]);save();bg.close();render()});break}
+    case 'saveClub':{syncClubInputs();const c=CO().club;c.ax=c.ax.filter(x=>x[1].trim());c.qs=c.qs.filter(x=>x[1].trim());if(c.ax.length<2){toast('観点は2つ以上にしてください');break}if(!c.qs.length){toast('質問を1つ以上入れてください');break}save();render();toast('保存しました。「集める」から配りなおしてください');break}
+    case 'backup':{download(`ブカツノート_バックアップ_${today()}.json`,JSON.stringify({app:'bukatsu-note',v:1,at:Date.now(),data:S}),'application/json');toast('保存しました');break}
+    case 'wipe':{if(!confirm('この端末のブカツノートのデータを、すべて消しますか？（元に戻せません）'))break;if(!confirm('本当に消しますか？'))break;localStorage.removeItem(KEY);load();render();toast('消しました');break}
+  }
+});
+function syncClubInputs(){
+  const c=CO().club;if(!c)return;
+  const n=$('#setName');if(n)c.name=n.value.trim();
+  const g=$('#setGl');if(g)c.gl=g.value.trim()||'試合';
+  document.querySelectorAll('[data-ax]').forEach(i=>{if(i.tagName==='INPUT'&&c.ax[+i.dataset.ax])c.ax[+i.dataset.ax][1]=i.value});
+  document.querySelectorAll('input[data-qs]').forEach(i=>{if(c.qs[+i.dataset.qs])c.qs[+i.dataset.qs][1]=i.value});
+}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.act==='restore'){const f=t.files[0];if(!f)return;f.text().then(x=>{const o=JSON.parse(x);if(o.app!=='bukatsu-note'||!o.data)throw 0;if(!confirm('今のデータを、このバックアップで置きかえますか？'))return;localStorage.setItem(KEY,JSON.stringify(o.data));load();render();toast('戻しました')}).catch(()=>toast('ブカツノートのバックアップではないようです'));t.value=''}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('#csType .chip');if(!b)return;document.querySelectorAll('#csType .chip').forEach(x=>x.classList.toggle('on',x===b));const ax=$('#csAx');if(ax)ax.textContent='観点：'+PRESETS[b.dataset.p].ax.map(a=>a[1]).join('・')});
+window.addEventListener('afterprint',()=>{$('#print').innerHTML=''});
+
+/* ================= QRコード（外部の部品なし・自前で作る。型番1〜20） ================= */
+const QR=(()=>{
+  const EXP=new Array(512),LOG=new Array(256);
+  let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11d}
+  for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+  const mul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+  const gen=n=>{let g=[1];for(let i=0;i<n;i++){const ng=new Array(g.length+1).fill(0);for(let j=0;j<g.length;j++){ng[j]^=g[j];ng[j+1]^=mul(g[j],EXP[i])}g=ng}return g};
+  const rs=(data,n)=>{const g=gen(n),r=data.concat(new Array(n).fill(0));for(let i=0;i<data.length;i++){const c=r[i];if(c)for(let j=0;j<g.length;j++)r[i+j]^=mul(g[j],c)}return r.slice(data.length)};
+  const TBL=[null,[10,[[1,16]]],[16,[[1,28]]],[26,[[1,44]]],[18,[[2,32]]],[24,[[2,43]]],[16,[[4,27]]],[18,[[4,31]]],[22,[[2,38],[2,39]]],[22,[[3,36],[2,37]]],[26,[[4,43],[1,44]]],
+    [30,[[1,50],[4,51]]],[22,[[6,36],[2,37]]],[22,[[8,37],[1,38]]],[24,[[4,40],[5,41]]],[24,[[5,41],[5,42]]],[28,[[7,45],[3,46]]],[28,[[10,46],[1,47]]],[26,[[9,43],[4,44]]],[26,[[3,44],[11,45]]],[26,[[3,41],[13,42]]]];
+  const MAXV=20;
+  const align=v=>{if(v===1)return[];const n=Math.floor(v/7)+2,size=17+4*v,step=Math.ceil((v*4+4)/(n*2-2))*2,r=[6];for(let p=size-7;r.length<n;p-=step)r.splice(1,0,p);return r};
+  const MASK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  function penalty(M){
+    const N=M.length;let p=0;const lines=[];
+    for(let y=0;y<N;y++)lines.push(M[y]);for(let x=0;x<N;x++)lines.push(M.map(r=>r[x]));
+    for(const L of lines){
+      let run=1;for(let i=1;i<=N;i++){if(i<N&&L[i]===L[i-1])run++;else{if(run>=5)p+=run-2;run=1}}
+      const s=L.map(b=>b?1:0).join('');
+      for(const pat of ['10111010000','00001011101']){let i=s.indexOf(pat);while(i>=0){p+=40;i=s.indexOf(pat,i+1)}}
+    }
+    for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+    let dark=0;M.forEach(r=>r.forEach(b=>{if(b)dark++}));
+    p+=Math.floor(Math.abs(dark*20-N*N*10)/(N*N))*10;
+    return p;
+  }
+  function encode(text){
+    const bytes=[...new TextEncoder().encode(text)];
+    let v=1,cap=0;
+    for(;v<=MAXV;v++){cap=TBL[v][1].reduce((a,[c,d])=>a+c*d,0);if(4+(v<10?8:16)+bytes.length*8<=cap*8)break}
+    if(v>MAXV)throw new Error('QR: 文字が多すぎます');
+    const [ec,bl]=TBL[v];
+    const bits=[];const push=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>i)&1)};
+    push(4,4);push(bytes.length,v<10?8:16);bytes.forEach(b=>push(b,8));
+    push(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+    const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));
+    for(let p=0;data.length<cap;p++)data.push(p%2?0x11:0xEC);
+    const blocks=[];let k=0;for(const [c,d] of bl)for(let i=0;i<c;i++){blocks.push(data.slice(k,k+d));k+=d}
+    const ecs=blocks.map(b=>rs(b,ec)),out=[],maxD=Math.max(...blocks.map(b=>b.length));
+    for(let i=0;i<maxD;i++)blocks.forEach(b=>{if(i<b.length)out.push(b[i])});
+    for(let i=0;i<ec;i++)ecs.forEach(e=>out.push(e[i]));
+    const N=17+4*v;
+    const M=[...Array(N)].map(()=>Array(N).fill(false)),F=[...Array(N)].map(()=>Array(N).fill(false));
+    const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+    for(let i=0;i<N;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=N||y>=N)continue;const d=Math.max(Math.abs(dx),Math.abs(dy));set(x,y,d!==2&&d!==4)}};
+    finder(3,3);finder(N-4,3);finder(3,N-4);
+    const A=align(v);
+    for(const ay of A)for(const ax of A){
+      if((ax===6&&ay===6)||(ax===6&&ay===N-7)||(ax===N-7&&ay===6))continue;
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+    }
+    if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>11)*0x1F25);const vb=(v<<12)|r;
+      for(let i=0;i<18;i++){const d=((vb>>i)&1)===1,a=N-11+i%3,b=Math.floor(i/3);set(a,b,d);set(b,a,d)}}
+    const format=(MM,mask)=>{
+      const s2=(x,y,d)=>{MM[y][x]=d;F[y][x]=true};
+      const dat=(0<<3)|mask;let r=dat;for(let i=0;i<10;i++)r=(r<<1)^((r>>9)*0x537);
+      const fb=((dat<<10)|r)^0x5412,b=i=>((fb>>i)&1)===1;
+      for(let i=0;i<=5;i++)s2(8,i,b(i));s2(8,7,b(6));s2(8,8,b(7));s2(7,8,b(8));
+      for(let i=9;i<15;i++)s2(14-i,8,b(i));
+      for(let i=0;i<8;i++)s2(N-1-i,8,b(i));
+      for(let i=8;i<15;i++)s2(8,N-15+i,b(i));
+      s2(8,N-8,true);
+    };
+    format(M,0);
+    const all=[];out.forEach(b=>{for(let j=7;j>=0;j--)all.push((b>>j)&1)});
+    let i=0;
+    for(let right=N-1;right>=1;right-=2){
+      if(right===6)right=5;
+      for(let vert=0;vert<N;vert++)for(let j=0;j<2;j++){
+        const x=right-j,up=((right+1)&2)===0,y=up?N-1-vert:vert;
+        if(!F[y][x]&&i<all.length){M[y][x]=all[i]===1;i++}
+      }
+    }
+    let best=null,bestP=Infinity;
+    for(let m=0;m<8;m++){
+      const T=M.map(r=>r.slice());
+      for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&MASK[m](x,y))T[y][x]=!T[y][x];
+      format(T,m);const p=penalty(T);if(p<bestP){bestP=p;best=T}
+    }
+    return best;
+  }
+  return {encode};
+})();
+const QR_CACHE={};
+function qrSVG(text,cls=''){
+  if(!QR_CACHE[text]){
+    const M=QR.encode(text),N=M.length,q=4;let d='';
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x])d+=`M${x+q} ${y+q}h1v1h-1z`;
+    QR_CACHE[text]=`viewBox="0 0 ${N+2*q} ${N+2*q}" shape-rendering="crispEdges"><rect width="${N+2*q}" height="${N+2*q}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" role="img" aria-label="QRコード" ${QR_CACHE[text]}`;
+}
+
+/* ================= 起動 ================= */
+async function handleHash(){
+  const h=location.hash;if(!h||h.length<4)return false;
+  const kind=h.slice(1,3),code=h.slice(3);
+  if(!['q=','r=','c='].includes(kind))return false;
+  history.replaceState(null,'',location.pathname+location.search);
+  if(kind==='q=')await importClub(code);
+  else if(kind==='r='){if(!CO().club){toast('このリンクは、顧問の先生が開くリンクです');render();return true}S.role='coach';S.tab.coach='mem';save();await importText('#r='+code)}
+  else if(kind==='c=')await importComment(code);
+  return true;
+}
+load();
+(async()=>{
+  if(!(await handleHash()))render();
+  window.addEventListener('hashchange',handleHash);
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
