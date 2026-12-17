@@ -1,0 +1,17 @@
+{
+  "name": "ブカツノート｜部活動のふりかえりシート",
+  "short_name": "ブカツノート",
+  "description": "部活動のふりかえりシートをスマホで。部員は毎日の練習をふりかえってリンクで顧問に送り、顧問は体調や気持ちの変化に早く気づけます。データは端末の中だけ。",
+  "id": "/bukatsu-note/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf5ef",
+  "theme_color": "#f26b1d",
+  "lang": "ja",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
